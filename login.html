@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Maintenance of Life — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/login.css"/>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <h1 class="brand-name">The Maintenance<br><em>of Life</em></h1>
+        <p class="brand-sub">Your daily practice, preserved.</p>
+      </div>
+
+      <!-- TAB SWITCHER -->
+      <div class="tab-row">
+        <button class="tab-btn active" id="signinTab">Sign In</button>
+        <button class="tab-btn" id="signupTab">Create Account</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <div id="signinForm">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="siUsername" placeholder="your username" autocomplete="username"/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="siPassword" placeholder="••••••••" autocomplete="current-password"/>
+        </div>
+        <div class="error-msg" id="siError"></div>
+        <button class="submit-btn" id="siBtn">Sign In</button>
+      </div>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <div id="signupForm" style="display:none">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="suUsername" placeholder="choose a username" autocomplete="username"/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="suPassword" placeholder="••••••••" autocomplete="new-password"/>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" id="suConfirm" placeholder="••••••••" autocomplete="new-password"/>
+        </div>
+        <div class="error-msg" id="suError"></div>
+        <button class="submit-btn" id="suBtn">Create Account</button>
+      </div>
+
+      <p class="privacy-note">Data is stored locally in your browser. Each username has its own private space.</p>
+    </div>
+  </div>
+  <script src="js/login.js"></script>
+</body>
+</html>

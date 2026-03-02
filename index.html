@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Maintenance of Life</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="header-eyebrow" id="dateLabel">Monday</span>
+        <h1 class="header-title">The Maintenance <em>of Life</em></h1>
+      </div>
+      <div class="header-right">
+        <div class="ring-progress">
+          <svg viewBox="0 0 64 64" class="ring-svg">
+            <circle cx="32" cy="32" r="26" class="ring-bg"/>
+            <circle cx="32" cy="32" r="26" class="ring-fill" id="ringFill"/>
+          </svg>
+          <div class="ring-text">
+            <span id="doneCount">0</span>
+            <small id="totalCount">/ 0</small>
+          </div>
+        </div>
+        <button class="icon-btn" id="manageBtn" title="Manage Recurring">⚙</button>
+        <div class="user-menu">
+          <button class="user-btn" id="userBtn">👤 <span id="userLabel"></span></button>
+          <div class="user-dropdown" id="userDropdown" style="display:none">
+            <button id="logoutBtn">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-strip"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- NAV TABS -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="daily">Daily</button>
+      <button class="nav-tab" data-tab="weekly">Weekly</button>
+      <button class="nav-tab" data-tab="calendar">Calendar</button>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ═══ DAILY TAB ═══ -->
+    <div class="tab-panel active" id="tab-daily">
+      <div class="add-row">
+        <input class="add-input" id="dailyInput" placeholder="Add a daily task…" maxlength="140"/>
+        <label class="recurring-toggle" title="Recur daily">
+          <input type="checkbox" id="dailyRecurring"/>
+          <span class="toggle-pill">↻ Daily</span>
+        </label>
+        <button class="add-btn" id="dailyAddBtn">Add</button>
+      </div>
+
+      <section class="task-section">
+        <div class="section-header">
+          <span class="section-label">Today's Tasks</span>
+        </div>
+        <ul class="task-list" id="dailyList"></ul>
+      </section>
+
+      <section class="task-section" id="dailyDoneSection" style="display:none">
+        <div class="section-header">
+          <span class="section-label">Completed</span>
+          <button class="text-btn" id="clearDailyDone">Clear all</button>
+        </div>
+        <ul class="task-list" id="dailyDoneList"></ul>
+      </section>
+
+      <div class="all-done-banner" id="dailyAllDone" style="display:none">
+        <div class="all-done-icon">✦</div>
+        <div class="all-done-text">All daily tasks complete.<br><em>Well maintained.</em></div>
+      </div>
+    </div>
+
+    <!-- ═══ WEEKLY TAB ═══ -->
+    <div class="tab-panel" id="tab-weekly">
+      <div class="add-row">
+        <input class="add-input" id="weeklyInput" placeholder="Add a weekly task…" maxlength="140"/>
+        <label class="recurring-toggle" title="Recur weekly">
+          <input type="checkbox" id="weeklyRecurring"/>
+          <span class="toggle-pill">↻ Weekly</span>
+        </label>
+        <button class="add-btn" id="weeklyAddBtn">Add</button>
+      </div>
+
+      <section class="task-section">
+        <div class="section-header">
+          <span class="section-label">This Week's Tasks</span>
+          <span class="section-sublabel" id="weekRange"></span>
+        </div>
+        <ul class="task-list" id="weeklyList"></ul>
+      </section>
+
+      <section class="task-section" id="weeklyDoneSection" style="display:none">
+        <div class="section-header">
+          <span class="section-label">Completed</span>
+          <button class="text-btn" id="clearWeeklyDone">Clear all</button>
+        </div>
+        <ul class="task-list" id="weeklyDoneList"></ul>
+      </section>
+
+      <div class="all-done-banner" id="weeklyAllDone" style="display:none">
+        <div class="all-done-icon">✦</div>
+        <div class="all-done-text">All weekly tasks complete.<br><em>Outstanding.</em></div>
+      </div>
+    </div>
+
+    <!-- ═══ CALENDAR TAB ═══ -->
+    <div class="tab-panel" id="tab-calendar">
+      <div class="cal-header">
+        <button class="cal-nav" id="calPrev">‹</button>
+        <h2 class="cal-month" id="calMonthLabel">March 2026</h2>
+        <button class="cal-nav" id="calNext">›</button>
+      </div>
+      <div class="cal-legend">
+        <span class="legend-dot complete"></span><span>All tasks done</span>
+        <span class="legend-dot partial"></span><span>Partial</span>
+        <span class="legend-dot today-dot"></span><span>Today</span>
+      </div>
+      <div class="cal-grid-header">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-detail" id="calDetail" style="display:none">
+        <div class="cal-detail-header">
+          <span class="cal-detail-date" id="calDetailDate"></span>
+          <button class="cal-detail-close" id="calDetailClose">✕</button>
+        </div>
+        <ul class="cal-detail-list" id="calDetailList"></ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MANAGE RECURRING MODAL -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Recurring Tasks</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <p class="modal-sub">Tasks that automatically reset every day or week.</p>
+
+      <div class="modal-section-label">Daily</div>
+      <ul class="modal-list" id="modalDailyList"></ul>
+
+      <div class="modal-section-label" style="margin-top:16px">Weekly</div>
+      <ul class="modal-list" id="modalWeeklyList"></ul>
+
+      <button class="modal-done-btn" id="modalDone">Done</button>
+    </div>
+  </div>
+
+  <!-- MEDIA VIEWER MODAL -->
+  <div class="modal-overlay" id="mediaOverlay" style="display:none">
+    <div class="modal media-modal">
+      <div class="modal-header">
+        <h2 id="mediaModalTitle">Media</h2>
+        <button class="modal-close" id="mediaClose">✕</button>
+      </div>
+      <div class="media-grid" id="mediaGrid"></div>
+      <div class="media-full" id="mediaFull" style="display:none">
+        <button class="media-back" id="mediaBack">← Back</button>
+        <img id="mediaFullImg" src="" alt="" style="display:none"/>
+        <video id="mediaFullVid" controls style="display:none"></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
